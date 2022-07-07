@@ -1,14 +1,14 @@
 cd ..
 
 python sample_from_text.py \
-    --captions "An image of a dog lying on the beach with birds flying in the sky. Birds flying in the sky above a beach with a dog." \
-               "An image of a bird standing on a beach near the ocean." \
-    --num_samples 10 \
-    --batch_size 10 \
+    --captions_file captions.txt \
+    --samples_per_caption 10 \
+    --batch_size 20 \
     --use_ddim False \
-    --model_path ../log/diffusion/diffusion_dalle_decoder_final_2_lr/ema_0.9999_800000.pt \
-    --out_path ../images/pipeline/dog_birds \
-    --guidance_scale 4 \
+    --model_path ../log/diffusion/final_3_1/ema_0.9999_500000.pt \
+    --out_path .. \
+    --guidance_scale 6 \
+    --dynamic_thresholding True \
     --image_size 64 \
     --num_channels 256 \
     --num_res_blocks 3 \
@@ -33,7 +33,8 @@ python sample_from_text.py \
     --predict_xstart False \
     --rescale_timesteps False \
     --rescale_learned_sigmas False \
-    #--image_guidance_path ../images/imagenet64/groundtruth/image0.jpg \
-    #--image_guidance_scale 0.003 \
+    --mlp_checkpoint ../log/MLP/final_7/model_ES.pt \
+    #--image_guidance_path ../images/other/algebra/tree_64.png \
+    #--image_guidance_scale 0.005 \
 
 cd shell_files
